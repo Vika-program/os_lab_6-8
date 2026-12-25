@@ -1,0 +1,709 @@
+639278 execve("./manager", ["./manager"], 0x7fff33c69d08 /* 38 vars */) = 0
+639278 clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0x7dd9abc2bc90) = 639328
+639328 execve("./worker", ["worker", "10"], 0x7ffecc0ea338 /* 38 vars */ <unfinished ...>
+639278 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7dd9ab7f9990, parent_tid=0x7dd9ab7f9990, exit_signal=0, stack=0x7dd9aaff9000, stack_size=0x7ffd00, tls=0x7dd9ab7f96c0} => {parent_tid=[639329]}, 88) = 639329
+639278 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7dd9aaff8990, parent_tid=0x7dd9aaff8990, exit_signal=0, stack=0x7dd9aa7f8000, stack_size=0x7ffd00, tls=0x7dd9aaff86c0} => {parent_tid=[639330]}, 88) = 639330
+639328 <... execve resumed>)            = 0
+639330 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 10
+639330 connect(10, {sa_family=AF_UNIX, sun_path="/tmp/worker_10.ipc"}, 20) = -1 ENOENT (No such file or directory)
+639330 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 10
+639330 connect(10, {sa_family=AF_UNIX, sun_path="/tmp/worker_10.ipc"}, 20) = -1 ENOENT (No such file or directory)
+639328 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x736f2e64d990, parent_tid=0x736f2e64d990, exit_signal=0, stack=0x736f2de4d000, stack_size=0x7ffd00, tls=0x736f2e64d6c0} => {parent_tid=[639331]}, 88) = 639331
+639328 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x736f2de4c990, parent_tid=0x736f2de4c990, exit_signal=0, stack=0x736f2d64c000, stack_size=0x7ffd00, tls=0x736f2de4c6c0} => {parent_tid=[639332]}, 88) = 639332
+639328 unlink("/tmp/worker_10.ipc")     = -1 ENOENT (No such file or directory)
+639328 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 9
+639328 bind(9, {sa_family=AF_UNIX, sun_path="/tmp/worker_10.ipc"}, 20) = 0
+639328 listen(9, 100)                   = 0
+639330 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 10
+639330 connect(10, {sa_family=AF_UNIX, sun_path="/tmp/worker_10.ipc"}, 20) = 0
+639332 accept4(9, NULL, NULL, SOCK_CLOEXEC) = 10
+639332 recvfrom(10, 0x736f28001318, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 recvfrom(10, 0x7dd9a4002068, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 sendto(10, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+639330 sendto(10, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+639332 recvfrom(10, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639332 recvfrom(10,  <unfinished ...>
+639330 recvfrom(10,  <unfinished ...>
+639332 <... recvfrom resumed>0x736f28001322, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 <... recvfrom resumed>"\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639332 sendto(10, "\3", 1, 0, NULL, 0)  = 1
+639330 recvfrom(10, "\3", 2, 0, NULL, NULL) = 1
+639330 recvfrom(10, 0x7dd9a4002073, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 sendto(10, "\3\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 54, 0, NULL, 0) = 54
+639332 recvfrom(10, "\3\1", 2, 0, NULL, NULL) = 2
+639332 recvfrom(10, "NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 52, 0, NULL, NULL) = 52
+639332 recvfrom(10, 0x736f28003e08, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 sendto(10, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0) = 53
+639330 recvfrom(10,  <unfinished ...>
+639332 sendto(10, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 43, 0, NULL, 0 <unfinished ...>
+639330 <... recvfrom resumed>"\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639332 <... sendto resumed>)            = 43
+639330 recvfrom(10, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 8192, 0, NULL, NULL) = 43
+639330 sendto(10, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 53, 0, NULL, 0) = 53
+639332 recvfrom(10, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 8192, 0, NULL, NULL) = 53
+639332 sendto(10, "\0\0041 OK", 6, 0, NULL, 0) = 6
+639330 recvfrom(10, "\0\0041 OK", 8192, 0, NULL, NULL) = 6
+639332 recvfrom(10, "", 8192, 0, NULL, NULL) = 0
+639330 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 9
+639330 connect(9, {sa_family=AF_UNIX, sun_path="/tmp/worker_10.ipc"}, 20) = 0
+639332 accept4(9, NULL, NULL, SOCK_CLOEXEC) = 10
+639332 recvfrom(10, 0x736f28001318, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 sendto(10, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+639330 recvfrom(9, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639330 recvfrom(9, 0x7dd9a4002072, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 sendto(9, "\377\0\0\0\0\0\0\0\1\177\3", 11, 0, NULL, 0) = 11
+639332 recvfrom(10, "\377\0\0\0\0\0\0\0\1\177\3", 12, 0, NULL, NULL) = 11
+639332 recvfrom(10, 0x736f28001323, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 sendto(10, "\3\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 54, 0, NULL, 0) = 54
+639330 recvfrom(9, "\3\1", 2, 0, NULL, NULL) = 2
+639330 recvfrom(9, "NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 52, 0, NULL, NULL) = 52
+639330 recvfrom(9, 0x7dd9a4004828, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 sendto(9, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0) = 53
+639332 recvfrom(10, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639330 sendto(9, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 43, 0, NULL, 0) = 43
+639332 recvfrom(10, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 8192, 0, NULL, NULL) = 43
+639332 sendto(10, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 43, 0, NULL, 0) = 43
+639330 recvfrom(9, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 8192, 0, NULL, NULL) = 43
+639330 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 11
+639330 connect(11, {sa_family=AF_UNIX, sun_path="/tmp/worker_10.ipc"}, 20) = 0
+639332 accept4(9, NULL, NULL, SOCK_CLOEXEC) = 11
+639330 recvfrom(11, 0x7dd9a400a288, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 sendto(11, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0 <unfinished ...>
+639332 recvfrom(11,  <unfinished ...>
+639330 <... sendto resumed>)            = 10
+639332 <... recvfrom resumed>"\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639332 recvfrom(11, 0x736f2800d7f2, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 sendto(11, "\377\0\0\0\0\0\0\0\1\177\3", 11, 0, NULL, 0) = 11
+639330 recvfrom(11, "\377\0\0\0\0\0\0\0\1\177\3", 12, 0, NULL, NULL) = 11
+639330 recvfrom(11, 0x7dd9a400a293, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 sendto(11, "\3\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 54, 0, NULL, 0) = 54
+639332 recvfrom(11, "\3\1", 2, 0, NULL, NULL) = 2
+639332 recvfrom(11, "NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 52, 0, NULL, NULL) = 52
+639332 recvfrom(11, 0x736f28015568, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 sendto(11, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0) = 53
+639330 recvfrom(11, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639332 sendto(11, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 43, 0, NULL, 0) = 43
+639330 recvfrom(11, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 8192, 0, NULL, NULL) = 43
+639330 sendto(11, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 53, 0, NULL, 0) = 53
+639332 recvfrom(11, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 8192, 0, NULL, NULL) = 53
+639332 sendto(11, "\0\0042 OK", 6, 0, NULL, 0) = 6
+639330 recvfrom(11, "\0\0042 OK", 8192, 0, NULL, NULL) = 6
+639278 clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0x7dd9abc2bc90) = 639377
+639377 execve("./worker", ["worker", "20"], 0x7ffecc0ea338 /* 38 vars */) = 0
+639330 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 13
+639330 connect(13, {sa_family=AF_UNIX, sun_path="/tmp/worker_10.ipc"}, 20) = 0
+639332 accept4(9, NULL, NULL, SOCK_CLOEXEC) = 12
+639332 recvfrom(12, 0x736f28022788, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 recvfrom(13, 0x7dd9a4011788, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 recvfrom(11, "", 8192, 0, NULL, NULL) = 0
+639330 sendto(13, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+639332 sendto(12, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+639330 recvfrom(13, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639332 recvfrom(12, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639332 recvfrom(12,  <unfinished ...>
+639330 recvfrom(13,  <unfinished ...>
+639332 <... recvfrom resumed>0x736f28022792, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 <... recvfrom resumed>0x7dd9a4011792, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 sendto(13, "\3", 1, 0, NULL, 0)  = 1
+639332 sendto(12, "\3", 1, 0, NULL, 0)  = 1
+639330 recvfrom(13,  <unfinished ...>
+639332 recvfrom(12,  <unfinished ...>
+639330 <... recvfrom resumed>"\3", 2, 0, NULL, NULL) = 1
+639332 <... recvfrom resumed>"\3", 2, 0, NULL, NULL) = 1
+639330 recvfrom(13,  <unfinished ...>
+639332 recvfrom(12,  <unfinished ...>
+639330 <... recvfrom resumed>0x7dd9a4011793, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 <... recvfrom resumed>0x736f28022793, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 sendto(13, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0 <unfinished ...>
+639332 sendto(12, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0) = 53
+639330 <... sendto resumed>)            = 53
+639332 recvfrom(12,  <unfinished ...>
+639330 recvfrom(13,  <unfinished ...>
+639332 <... recvfrom resumed>"\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639330 <... recvfrom resumed>"\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639332 recvfrom(12,  <unfinished ...>
+639330 recvfrom(13,  <unfinished ...>
+639332 <... recvfrom resumed>0x736f28015568, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 <... recvfrom resumed>0x7dd9a400b568, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 sendto(12, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 43, 0, NULL, 0 <unfinished ...>
+639330 sendto(13, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 43, 0, NULL, 0 <unfinished ...>
+639332 <... sendto resumed>)            = 43
+639330 <... sendto resumed>)            = 43
+639330 recvfrom(13, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 8192, 0, NULL, NULL) = 43
+639330 sendto(13, "\0\v3 - link 20", 13, 0, NULL, 0) = 13
+639332 recvfrom(12, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 8192, 0, NULL, NULL) = 56
+639332 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 13
+639332 connect(13, {sa_family=AF_UNIX, sun_path="/tmp/worker_20.ipc"}, 20) = -1 ENOENT (No such file or directory)
+639332 sendto(12, "\0\0043 OK", 6, 0, NULL, 0) = 6
+639330 recvfrom(13, "\0\0043 OK", 8192, 0, NULL, NULL) = 6
+639330 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 11
+639330 connect(11, {sa_family=AF_UNIX, sun_path="/tmp/worker_10.ipc"}, 20) = 0
+639332 accept4(9, NULL, NULL, SOCK_CLOEXEC) = 13
+639332 recvfrom(13, 0x736f2801e3e8, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 recvfrom(11, 0x7dd9a4010fc8, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 recvfrom(12, "", 8192, 0, NULL, NULL) = 0
+639330 sendto(11, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+639332 sendto(13, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+639330 recvfrom(11, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639332 recvfrom(13, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639332 recvfrom(13,  <unfinished ...>
+639330 recvfrom(11,  <unfinished ...>
+639332 <... recvfrom resumed>0x736f2801e3f2, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 <... recvfrom resumed>0x7dd9a4010fd2, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 sendto(11, "\3", 1, 0, NULL, 0)  = 1
+639332 sendto(13, "\3", 1, 0, NULL, 0)  = 1
+639330 recvfrom(11, "\3", 2, 0, NULL, NULL) = 1
+639332 recvfrom(13, "\3", 2, 0, NULL, NULL) = 1
+639330 recvfrom(11,  <unfinished ...>
+639332 recvfrom(13, 0x736f2801e3f3, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 <... recvfrom resumed>0x7dd9a4010fd3, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 sendto(13, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0 <unfinished ...>
+639330 sendto(11, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0 <unfinished ...>
+639332 <... sendto resumed>)            = 53
+639330 <... sendto resumed>)            = 53
+639332 recvfrom(13, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639330 recvfrom(11,  <unfinished ...>
+639332 recvfrom(13, 0x736f28015568, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 <... recvfrom resumed>"\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639330 recvfrom(11, 0x7dd9a400b568, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 sendto(11, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 43, 0, NULL, 0) = 43
+639332 sendto(13, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 43, 0, NULL, 0) = 43
+639332 recvfrom(13,  <unfinished ...>
+639330 recvfrom(11,  <unfinished ...>
+639332 <... recvfrom resumed>"\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 8192, 0, NULL, NULL) = 43
+639330 <... recvfrom resumed>"\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 8192, 0, NULL, NULL) = 43
+639330 sendto(11, "\0\t4 20 ping", 11, 0, NULL, 0) = 11
+639332 recvfrom(13, "\0\t4 20 ping", 8192, 0, NULL, NULL) = 11
+639377 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7df7889bb990, parent_tid=0x7df7889bb990, exit_signal=0, stack=0x7df7881bb000, stack_size=0x7ffd00, tls=0x7df7889bb6c0} => {parent_tid=[639378]}, 88) = 639378
+639377 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7df7881ba990, parent_tid=0x7df7881ba990, exit_signal=0, stack=0x7df7879ba000, stack_size=0x7ffd00, tls=0x7df7881ba6c0} => {parent_tid=[639379]}, 88) = 639379
+639377 unlink("/tmp/worker_20.ipc")     = -1 ENOENT (No such file or directory)
+639377 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 9
+639377 bind(9, {sa_family=AF_UNIX, sun_path="/tmp/worker_20.ipc"}, 20) = 0
+639377 listen(9, 100)                   = 0
+639332 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 12
+639332 connect(12, {sa_family=AF_UNIX, sun_path="/tmp/worker_20.ipc"}, 20) = 0
+639379 accept4(9, NULL, NULL, SOCK_CLOEXEC) = 10
+639379 recvfrom(10, 0x7df780001318, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639379 sendto(10, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+639332 recvfrom(12, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639332 recvfrom(12, 0x736f2801f1f2, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 sendto(12, "\377\0\0\0\0\0\0\0\1\177\3", 11, 0, NULL, 0) = 11
+639379 recvfrom(10, "\377\0\0\0\0\0\0\0\1\177\3", 12, 0, NULL, NULL) = 11
+639379 recvfrom(10, 0x7df780001323, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639379 sendto(10, "\3\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 54, 0, NULL, 0) = 54
+639332 recvfrom(12, "\3\1", 2, 0, NULL, NULL) = 2
+639332 recvfrom(12, "NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 52, 0, NULL, NULL) = 52
+639332 recvfrom(12, 0x736f2802a8e8, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 sendto(12, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0) = 53
+639379 recvfrom(10, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639332 sendto(12, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 43, 0, NULL, 0) = 43
+639379 recvfrom(10, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 8192, 0, NULL, NULL) = 43
+639379 sendto(10, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 43, 0, NULL, 0) = 43
+639332 recvfrom(12, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 8192, 0, NULL, NULL) = 43
+639332 sendto(12, "\0\0104 - ping", 10, 0, NULL, 0) = 10
+639379 recvfrom(10, "\0\0104 - ping", 8192, 0, NULL, NULL) = 10
+639379 sendto(10, "\0\0044 OK", 6, 0, NULL, 0) = 6
+639332 recvfrom(12, "\0\0044 OK", 8192, 0, NULL, NULL) = 6
+639332 sendto(13, "\0\0044 OK", 6, 0, NULL, 0) = 6
+639330 recvfrom(11, "\0\0044 OK", 8192, 0, NULL, NULL) = 6
+639332 recvfrom(13, "", 8192, 0, NULL, NULL) = 0
+639330 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 11
+639330 connect(11, {sa_family=AF_UNIX, sun_path="/tmp/worker_10.ipc"}, 20) = 0
+639332 accept4(9, NULL, NULL, SOCK_CLOEXEC) = 13
+639330 recvfrom(11, 0x7dd9a400a288, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 recvfrom(13, 0x736f2801e3e8, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 sendto(11, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+639332 sendto(13, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+639330 recvfrom(11,  <unfinished ...>
+639332 recvfrom(13,  <unfinished ...>
+639330 <... recvfrom resumed>"\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639332 <... recvfrom resumed>"\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639330 recvfrom(11,  <unfinished ...>
+639332 recvfrom(13,  <unfinished ...>
+639330 <... recvfrom resumed>0x7dd9a400a292, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 <... recvfrom resumed>0x736f2801e3f2, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 sendto(11, "\3", 1, 0, NULL, 0 <unfinished ...>
+639332 sendto(13, "\3", 1, 0, NULL, 0 <unfinished ...>
+639330 <... sendto resumed>)            = 1
+639332 <... sendto resumed>)            = 1
+639332 recvfrom(13,  <unfinished ...>
+639330 recvfrom(11,  <unfinished ...>
+639332 <... recvfrom resumed>"\3", 2, 0, NULL, NULL) = 1
+639330 <... recvfrom resumed>"\3", 2, 0, NULL, NULL) = 1
+639332 recvfrom(13,  <unfinished ...>
+639330 recvfrom(11,  <unfinished ...>
+639332 <... recvfrom resumed>0x736f2801e3f3, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 <... recvfrom resumed>0x7dd9a400a293, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 sendto(13, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0 <unfinished ...>
+639330 sendto(11, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0 <unfinished ...>
+639332 <... sendto resumed>)            = 53
+639330 <... sendto resumed>)            = 53
+639332 recvfrom(13, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639330 recvfrom(11, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639332 recvfrom(13, 0x736f28015568, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 recvfrom(11, 0x7dd9a400c338, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 sendto(13, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 43, 0, NULL, 0) = 43
+639330 sendto(11, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 43, 0, NULL, 0) = 43
+639330 recvfrom(11, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 8192, 0, NULL, NULL) = 43
+639332 recvfrom(13, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 8192, 0, NULL, NULL) = 43
+639330 sendto(11, "\0\0105 - ping", 10, 0, NULL, 0) = 10
+639332 recvfrom(13, "\0\0105 - ping", 8192, 0, NULL, NULL) = 10
+639332 sendto(13, "\0\0045 OK", 6, 0, NULL, 0) = 6
+639330 recvfrom(11, "\0\0045 OK", 8192, 0, NULL, NULL) = 6
+639278 clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0x7dd9abc2bc90) = 639446
+639446 execve("./worker", ["worker", "30"], 0x7ffecc0ea338 /* 38 vars */) = 0
+639330 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 13
+639330 connect(13, {sa_family=AF_UNIX, sun_path="/tmp/worker_10.ipc"}, 20) = 0
+639332 accept4(9, NULL, NULL, SOCK_CLOEXEC) = 14
+639332 recvfrom(14,  <unfinished ...>
+639330 recvfrom(13,  <unfinished ...>
+639332 <... recvfrom resumed>0x736f2801a3a8, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 <... recvfrom resumed>0x7dd9a4011788, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 recvfrom(13, "", 8192, 0, NULL, NULL) = 0
+639330 sendto(13, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+639332 sendto(14, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+639330 recvfrom(13, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639332 recvfrom(14, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639330 recvfrom(13, 0x7dd9a4011792, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 recvfrom(14, 0x736f2801a3b2, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 sendto(13, "\3", 1, 0, NULL, 0)  = 1
+639332 sendto(14, "\3", 1, 0, NULL, 0)  = 1
+639330 recvfrom(13, "\3", 2, 0, NULL, NULL) = 1
+639332 recvfrom(14, "\3", 2, 0, NULL, NULL) = 1
+639330 recvfrom(13,  <unfinished ...>
+639332 recvfrom(14,  <unfinished ...>
+639330 <... recvfrom resumed>0x7dd9a4011793, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 <... recvfrom resumed>0x736f2801a3b3, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 sendto(14, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0 <unfinished ...>
+639330 sendto(13, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0 <unfinished ...>
+639332 <... sendto resumed>)            = 53
+639330 <... sendto resumed>)            = 53
+639332 recvfrom(14, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639330 recvfrom(13,  <unfinished ...>
+639332 recvfrom(14,  <unfinished ...>
+639330 <... recvfrom resumed>"\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639332 <... recvfrom resumed>0x736f28015568, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 recvfrom(13, 0x7dd9a400b568, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 sendto(13, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 43, 0, NULL, 0) = 43
+639332 sendto(14, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 43, 0, NULL, 0) = 43
+639332 recvfrom(14,  <unfinished ...>
+639330 recvfrom(13,  <unfinished ...>
+639332 <... recvfrom resumed>"\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 8192, 0, NULL, NULL) = 43
+639330 <... recvfrom resumed>"\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 8192, 0, NULL, NULL) = 43
+639330 sendto(13, "\0\v6 - link 30", 13, 0, NULL, 0) = 13
+639332 recvfrom(14, "\0\v6 - link 30", 8192, 0, NULL, NULL) = 13
+639332 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 15
+639332 connect(15, {sa_family=AF_UNIX, sun_path="/tmp/worker_30.ipc"}, 20) = -1 ENOENT (No such file or directory)
+639332 sendto(14, "\0\0046 OK", 6, 0, NULL, 0) = 6
+639330 recvfrom(13, "\0\0046 OK", 8192, 0, NULL, NULL) = 6
+639330 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 11
+639330 connect(11, {sa_family=AF_UNIX, sun_path="/tmp/worker_10.ipc"}, 20) = 0
+639332 accept4(9, NULL, NULL, SOCK_CLOEXEC) = 15
+639332 recvfrom(15, 0x736f2801e3e8, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639446 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7e9250be4990, parent_tid=0x7e9250be4990, exit_signal=0, stack=0x7e92503e4000, stack_size=0x7ffd00, tls=0x7e9250be46c0} <unfinished ...>
+639332 recvfrom(14,  <unfinished ...>
+639330 recvfrom(11,  <unfinished ...>
+639332 <... recvfrom resumed>"", 8192, 0, NULL, NULL) = 0
+639330 <... recvfrom resumed>0x7dd9a4010fc8, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639446 <... clone3 resumed> => {parent_tid=[639447]}, 88) = 639447
+639332 sendto(15, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+639330 sendto(11, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+639332 recvfrom(15, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639332 recvfrom(15,  <unfinished ...>
+639330 recvfrom(11,  <unfinished ...>
+639332 <... recvfrom resumed>0x736f2801e3f2, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 <... recvfrom resumed>"\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639446 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7e92503e3990, parent_tid=0x7e92503e3990, exit_signal=0, stack=0x7e924fbe3000, stack_size=0x7ffd00, tls=0x7e92503e36c0} <unfinished ...>
+639330 recvfrom(11, 0x7dd9a4010fd2, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639446 <... clone3 resumed> => {parent_tid=[639448]}, 88) = 639448
+639330 sendto(11, "\3", 1, 0, NULL, 0)  = 1
+639332 sendto(15, "\3", 1, 0, NULL, 0)  = 1
+639330 recvfrom(11,  <unfinished ...>
+639332 recvfrom(15,  <unfinished ...>
+639330 <... recvfrom resumed>"\3", 2, 0, NULL, NULL) = 1
+639332 <... recvfrom resumed>"\3", 2, 0, NULL, NULL) = 1
+639446 unlink("/tmp/worker_30.ipc" <unfinished ...>
+639330 recvfrom(11,  <unfinished ...>
+639446 <... unlink resumed>)            = -1 ENOENT (No such file or directory)
+639332 recvfrom(15,  <unfinished ...>
+639330 <... recvfrom resumed>0x7dd9a4010fd3, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639446 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0 <unfinished ...>
+639332 <... recvfrom resumed>0x736f2801e3f3, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639446 <... socket resumed>)            = 9
+639446 bind(9, {sa_family=AF_UNIX, sun_path="/tmp/worker_30.ipc"}, 20 <unfinished ...>
+639330 sendto(11, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0 <unfinished ...>
+639332 sendto(15, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0 <unfinished ...>
+639446 <... bind resumed>)              = 0
+639330 <... sendto resumed>)            = 53
+639446 listen(9, 100 <unfinished ...>
+639332 <... sendto resumed>)            = 53
+639446 <... listen resumed>)            = 0
+639332 recvfrom(15,  <unfinished ...>
+639330 recvfrom(11,  <unfinished ...>
+639332 <... recvfrom resumed>"\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639330 <... recvfrom resumed>"\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639332 recvfrom(15, 0x736f28015568, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 recvfrom(11, 0x7dd9a400b568, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 sendto(15, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 43, 0, NULL, 0) = 43
+639330 sendto(11, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 43, 0, NULL, 0) = 43
+639330 recvfrom(11, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 8192, 0, NULL, NULL) = 43
+639330 sendto(11, "\0\t7 30 ping", 11, 0, NULL, 0) = 11
+639332 recvfrom(15, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 8192, 0, NULL, NULL) = 54
+639332 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 14
+639332 connect(14, {sa_family=AF_UNIX, sun_path="/tmp/worker_30.ipc"}, 20) = 0
+639448 accept4(9, NULL, NULL, SOCK_CLOEXEC) = 10
+639448 recvfrom(10,  <unfinished ...>
+639332 recvfrom(14,  <unfinished ...>
+639448 <... recvfrom resumed>0x7e9248001318, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 <... recvfrom resumed>0x736f2801a3a8, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639448 sendto(10, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+639332 sendto(14, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+639448 recvfrom(10, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639332 recvfrom(14,  <unfinished ...>
+639448 recvfrom(10,  <unfinished ...>
+639332 <... recvfrom resumed>"\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639448 <... recvfrom resumed>0x7e9248001322, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 recvfrom(14,  <unfinished ...>
+639448 sendto(10, "\3", 1, 0, NULL, 0 <unfinished ...>
+639332 <... recvfrom resumed>0x736f2801a3b2, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639448 <... sendto resumed>)            = 1
+639332 sendto(14, "\3", 1, 0, NULL, 0)  = 1
+639448 recvfrom(10, "\3", 2, 0, NULL, NULL) = 1
+639448 recvfrom(10,  <unfinished ...>
+639332 recvfrom(14,  <unfinished ...>
+639448 <... recvfrom resumed>0x7e9248001323, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 <... recvfrom resumed>"\3", 2, 0, NULL, NULL) = 1
+639448 sendto(10, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0 <unfinished ...>
+639332 recvfrom(14,  <unfinished ...>
+639448 <... sendto resumed>)            = 53
+639332 <... recvfrom resumed>"\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639332 recvfrom(14, 0x736f2802efe8, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 sendto(14, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0) = 53
+639448 recvfrom(10, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639332 sendto(14, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 43, 0, NULL, 0 <unfinished ...>
+639448 recvfrom(10,  <unfinished ...>
+639332 <... sendto resumed>)            = 43
+639448 <... recvfrom resumed>"\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 8192, 0, NULL, NULL) = 43
+639448 sendto(10, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 43, 0, NULL, 0) = 43
+639332 recvfrom(14, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 8192, 0, NULL, NULL) = 43
+639332 sendto(14, "\0\0107 - ping", 10, 0, NULL, 0) = 10
+639448 recvfrom(10, "\0\0107 - ping", 8192, 0, NULL, NULL) = 10
+639448 sendto(10, "\0\0047 OK", 6, 0, NULL, 0) = 6
+639332 recvfrom(14, "\0\0047 OK", 8192, 0, NULL, NULL) = 6
+639332 sendto(15, "\0\0047 OK", 6, 0, NULL, 0) = 6
+639330 recvfrom(11, "\0\0047 OK", 8192, 0, NULL, NULL) = 6
+639332 recvfrom(15, "", 8192, 0, NULL, NULL) = 0
+639330 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 11
+639330 connect(11, {sa_family=AF_UNIX, sun_path="/tmp/worker_10.ipc"}, 20) = 0
+639332 accept4(9, NULL, NULL, SOCK_CLOEXEC) = 15
+639330 recvfrom(11, 0x7dd9a400a288, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 sendto(11, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0 <unfinished ...>
+639332 recvfrom(15,  <unfinished ...>
+639330 <... sendto resumed>)            = 10
+639332 <... recvfrom resumed>"\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639332 recvfrom(15, 0x736f2801e3f2, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 sendto(15, "\377\0\0\0\0\0\0\0\1\177\3", 11, 0, NULL, 0) = 11
+639330 recvfrom(11, "\377\0\0\0\0\0\0\0\1\177\3", 12, 0, NULL, NULL) = 11
+639330 recvfrom(11, 0x7dd9a400a293, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 sendto(11, "\3\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 54, 0, NULL, 0) = 54
+639332 recvfrom(15, "\3\1", 2, 0, NULL, NULL) = 2
+639332 recvfrom(15, "NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 52, 0, NULL, NULL) = 52
+639332 recvfrom(15, 0x736f28015568, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 sendto(15, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0) = 53
+639330 recvfrom(11,  <unfinished ...>
+639332 sendto(15, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 43, 0, NULL, 0 <unfinished ...>
+639330 <... recvfrom resumed>"\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639332 <... sendto resumed>)            = 43
+639330 recvfrom(11, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 8192, 0, NULL, NULL) = 43
+639330 sendto(11, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 53, 0, NULL, 0) = 53
+639332 recvfrom(15, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 8192, 0, NULL, NULL) = 53
+639332 sendto(15, "\0\48 OK", 6, 0, NULL, 0) = 6
+639330 recvfrom(11, "\0\48 OK", 8192, 0, NULL, NULL) = 6
+639278 clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0x7dd9abc2bc90) = 639487
+639487 execve("./worker", ["worker", "40"], 0x7ffecc0ea338 /* 38 vars */) = 0
+639330 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 13
+639330 connect(13, {sa_family=AF_UNIX, sun_path="/tmp/worker_10.ipc"}, 20) = 0
+639332 accept4(9, NULL, NULL, SOCK_CLOEXEC) = 16
+639332 recvfrom(16, 0x736f2801d1a8, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 recvfrom(13, 0x7dd9a4011788, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 recvfrom(15, "", 8192, 0, NULL, NULL) = 0
+639332 sendto(16, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+639330 sendto(13, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+639332 recvfrom(16, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639332 recvfrom(16,  <unfinished ...>
+639330 recvfrom(13,  <unfinished ...>
+639332 <... recvfrom resumed>0x736f2801d1b2, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 <... recvfrom resumed>"\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639330 recvfrom(13, 0x7dd9a4011792, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 sendto(13, "\3", 1, 0, NULL, 0)  = 1
+639332 sendto(16, "\3", 1, 0, NULL, 0)  = 1
+639330 recvfrom(13, "\3", 2, 0, NULL, NULL) = 1
+639332 recvfrom(16, "\3", 2, 0, NULL, NULL) = 1
+639330 recvfrom(13, 0x7dd9a4011793, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 recvfrom(16, 0x736f2801d1b3, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 sendto(13, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0) = 53
+639332 sendto(16, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0) = 53
+639330 recvfrom(13,  <unfinished ...>
+639332 recvfrom(16,  <unfinished ...>
+639330 <... recvfrom resumed>"\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639332 <... recvfrom resumed>"\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639330 recvfrom(13,  <unfinished ...>
+639332 recvfrom(16,  <unfinished ...>
+639330 <... recvfrom resumed>0x7dd9a400b568, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 <... recvfrom resumed>0x736f28015568, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 sendto(13, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 43, 0, NULL, 0) = 43
+639332 sendto(16, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 43, 0, NULL, 0) = 43
+639332 recvfrom(16,  <unfinished ...>
+639330 recvfrom(13,  <unfinished ...>
+639332 <... recvfrom resumed>"\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 8192, 0, NULL, NULL) = 43
+639330 <... recvfrom resumed>"\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 8192, 0, NULL, NULL) = 43
+639330 sendto(13, "\0\v9 - link 40", 13, 0, NULL, 0) = 13
+639332 recvfrom(16, "\0\v9 - link 40", 8192, 0, NULL, NULL) = 13
+639332 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 17
+639332 connect(17, {sa_family=AF_UNIX, sun_path="/tmp/worker_40.ipc"}, 20) = -1 ENOENT (No such file or directory)
+639332 sendto(16, "\0\49 OK", 6, 0, NULL, 0) = 6
+639330 recvfrom(13, "\0\49 OK", 8192, 0, NULL, NULL) = 6
+639330 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 11
+639330 connect(11, {sa_family=AF_UNIX, sun_path="/tmp/worker_10.ipc"}, 20) = 0
+639332 accept4(9, NULL, NULL, SOCK_CLOEXEC) = 17
+639332 recvfrom(17,  <unfinished ...>
+639330 recvfrom(11,  <unfinished ...>
+639332 <... recvfrom resumed>0x736f2801e9f8, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 <... recvfrom resumed>0x7dd9a4010fc8, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 recvfrom(16, "", 8192, 0, NULL, NULL) = 0
+639330 sendto(11, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+639332 sendto(17, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+639332 recvfrom(17,  <unfinished ...>
+639330 recvfrom(11,  <unfinished ...>
+639332 <... recvfrom resumed>"\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639330 <... recvfrom resumed>"\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639332 recvfrom(17, 0x736f2801ea02, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 recvfrom(11, 0x7dd9a4010fd2, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 sendto(11, "\3", 1, 0, NULL, 0)  = 1
+639332 sendto(17, "\3", 1, 0, NULL, 0)  = 1
+639330 recvfrom(11,  <unfinished ...>
+639332 recvfrom(17,  <unfinished ...>
+639330 <... recvfrom resumed>"\3", 2, 0, NULL, NULL) = 1
+639332 <... recvfrom resumed>"\3", 2, 0, NULL, NULL) = 1
+639332 recvfrom(17, 0x736f2801ea03, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 recvfrom(11, 0x7dd9a4010fd3, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 sendto(17, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0) = 53
+639330 sendto(11, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0) = 53
+639332 recvfrom(17, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639330 recvfrom(11, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639332 recvfrom(17, 0x736f28015568, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 recvfrom(11, 0x7dd9a400b568, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 sendto(11, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 43, 0, NULL, 0) = 43
+639332 sendto(17, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 43, 0, NULL, 0) = 43
+639332 recvfrom(17,  <unfinished ...>
+639330 recvfrom(11,  <unfinished ...>
+639332 <... recvfrom resumed>"\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 8192, 0, NULL, NULL) = 43
+639330 <... recvfrom resumed>"\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 8192, 0, NULL, NULL) = 43
+639330 sendto(11, "\0\n10 40 ping", 12, 0, NULL, 0) = 12
+639332 recvfrom(17, "\0\n10 40 ping", 8192, 0, NULL, NULL) = 12
+639487 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7b7082916990, parent_tid=0x7b7082916990, exit_signal=0, stack=0x7b7082116000, stack_size=0x7ffd00, tls=0x7b70829166c0} => {parent_tid=[639488]}, 88) = 639488
+639487 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x7b7082115990, parent_tid=0x7b7082115990, exit_signal=0, stack=0x7b7081915000, stack_size=0x7ffd00, tls=0x7b70821156c0} => {parent_tid=[639489]}, 88) = 639489
+639487 unlink("/tmp/worker_40.ipc")     = -1 ENOENT (No such file or directory)
+639487 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 9
+639487 bind(9, {sa_family=AF_UNIX, sun_path="/tmp/worker_40.ipc"}, 20) = 0
+639487 listen(9, 100)                   = 0
+639332 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 16
+639332 connect(16, {sa_family=AF_UNIX, sun_path="/tmp/worker_40.ipc"}, 20) = 0
+639489 accept4(9, NULL, NULL, SOCK_CLOEXEC) = 10
+639489 recvfrom(10, 0x7b707c001318, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 recvfrom(16, 0x736f2801d1a8, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639489 sendto(10, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+639332 sendto(16, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+639489 recvfrom(10, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639332 recvfrom(16,  <unfinished ...>
+639489 recvfrom(10,  <unfinished ...>
+639332 <... recvfrom resumed>"\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639489 <... recvfrom resumed>0x7b707c001322, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 recvfrom(16,  <unfinished ...>
+639489 sendto(10, "\3", 1, 0, NULL, 0 <unfinished ...>
+639332 <... recvfrom resumed>0x736f2801d1b2, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639489 <... sendto resumed>)            = 1
+639332 sendto(16, "\3", 1, 0, NULL, 0)  = 1
+639489 recvfrom(10, "\3", 2, 0, NULL, NULL) = 1
+639332 recvfrom(16, "\3", 2, 0, NULL, NULL) = 1
+639489 recvfrom(10, 0x7b707c001323, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 recvfrom(16, 0x736f2801d1b3, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639489 sendto(10, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0) = 53
+639332 sendto(16, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0) = 53
+639489 recvfrom(10, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639332 recvfrom(16, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639489 recvfrom(10, 0x7b707c003e08, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639489 sendto(10, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 43, 0, NULL, 0) = 43
+639332 recvfrom(16, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 8192, 0, NULL, NULL) = 43
+639332 sendto(16, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 54, 0, NULL, 0) = 54
+639489 recvfrom(10, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 8192, 0, NULL, NULL) = 54
+639489 sendto(10, "\0\00510 OK", 7, 0, NULL, 0) = 7
+639332 recvfrom(16, "\0\00510 OK", 8192, 0, NULL, NULL) = 7
+639332 sendto(17, "\0\00510 OK", 7, 0, NULL, 0) = 7
+639330 recvfrom(11, "\0\00510 OK", 8192, 0, NULL, NULL) = 7
+639332 recvfrom(17, "", 8192, 0, NULL, NULL) = 0
+639330 sendto(9, "\0\01611 - get MyVar", 16, 0, NULL, 0) = 16
+639332 recvfrom(10, "\0\01611 - get MyVar", 8192, 0, NULL, NULL) = 16
+639332 sendto(10, "\0\f11 NOT_FOUND", 14, 0, NULL, 0) = 14
+639330 recvfrom(9, "\0\f11 NOT_FOUND", 8192, 0, NULL, NULL) = 14
+639330 sendto(9, "\0\02012 - set MyVar 5", 18, 0, NULL, 0) = 18
+639332 recvfrom(10, "\0\02012 - set MyVar 5", 8192, 0, NULL, NULL) = 18
+639332 sendto(10, "\0\00512 OK", 7, 0, NULL, 0) = 7
+639330 recvfrom(9, "\0\00512 OK", 8192, 0, NULL, NULL) = 7
+639330 sendto(9, "\0\01713 20 get MyVar", 17, 0, NULL, 0) = 17
+639332 recvfrom(10, "\0\01713 20 get MyVar", 8192, 0, NULL, NULL) = 17
+639332 sendto(12, "\0\01613 - get MyVar", 16, 0, NULL, 0) = 16
+639379 recvfrom(10, "\0\01613 - get MyVar", 8192, 0, NULL, NULL) = 16
+639379 sendto(10, "\0\f13 NOT_FOUND", 14, 0, NULL, 0) = 14
+639332 recvfrom(12, "\0\f13 NOT_FOUND", 8192, 0, NULL, NULL) = 14
+639332 sendto(10, "\0\f13 NOT_FOUND", 14, 0, NULL, 0) = 14
+639330 recvfrom(9, "\0\f13 NOT_FOUND", 8192, 0, NULL, NULL) = 14
+639330 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 11
+639330 connect(11, {sa_family=AF_UNIX, sun_path="/tmp/worker_10.ipc"}, 20) = 0
+639332 accept4(9, NULL, NULL, SOCK_CLOEXEC) = 17
+639330 recvfrom(11, 0x7dd9a400a288, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 recvfrom(17,  <unfinished ...>
+639330 sendto(11, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0 <unfinished ...>
+639332 <... recvfrom resumed>0x736f2801e7b8, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 <... sendto resumed>)            = 10
+639332 sendto(17, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+639330 recvfrom(11, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639332 recvfrom(17, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639330 recvfrom(11, 0x7dd9a400a292, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 recvfrom(17, 0x736f2801e7c2, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 sendto(11, "\3", 1, 0, NULL, 0 <unfinished ...>
+639332 sendto(17, "\3", 1, 0, NULL, 0 <unfinished ...>
+639330 <... sendto resumed>)            = 1
+639332 <... sendto resumed>)            = 1
+639332 recvfrom(17,  <unfinished ...>
+639330 recvfrom(11,  <unfinished ...>
+639332 <... recvfrom resumed>"\3", 2, 0, NULL, NULL) = 1
+639330 <... recvfrom resumed>"\3", 2, 0, NULL, NULL) = 1
+639332 recvfrom(17, 0x736f2801e7c3, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 recvfrom(11, 0x7dd9a400a293, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 sendto(17, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0) = 53
+639330 sendto(11, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0) = 53
+639332 recvfrom(17, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639330 recvfrom(11, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639332 recvfrom(17, 0x736f28015568, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 recvfrom(11, 0x7dd9a400c338, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 sendto(17, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 43, 0, NULL, 0) = 43
+639330 sendto(11, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 43, 0, NULL, 0) = 43
+639332 recvfrom(17, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 8192, 0, NULL, NULL) = 43
+639330 recvfrom(11, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 8192, 0, NULL, NULL) = 43
+639330 sendto(11, "\0\n14 20 ping", 12, 0, NULL, 0) = 12
+639332 recvfrom(17, "\0\n14 20 ping", 8192, 0, NULL, NULL) = 12
+639332 sendto(12, "\0\t14 - ping", 11, 0, NULL, 0) = 11
+639379 recvfrom(10, "\0\t14 - ping", 8192, 0, NULL, NULL) = 11
+639379 sendto(10, "\0\00514 OK", 7, 0, NULL, 0) = 7
+639332 recvfrom(12, "\0\00514 OK", 8192, 0, NULL, NULL) = 7
+639332 sendto(17, "\0\00514 OK", 7, 0, NULL, 0) = 7
+639330 recvfrom(11, "\0\00514 OK", 8192, 0, NULL, NULL) = 7
+639330 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 13
+639330 connect(13, {sa_family=AF_UNIX, sun_path="/tmp/worker_10.ipc"}, 20) = 0
+639332 accept4(9, NULL, NULL, SOCK_CLOEXEC) = 18
+639330 recvfrom(13,  <unfinished ...>
+639332 recvfrom(18, 0x736f2802a288, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 <... recvfrom resumed>0x7dd9a4011788, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 recvfrom(17, "", 8192, 0, NULL, NULL) = 0
+639330 sendto(13, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+639332 sendto(18, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+639330 recvfrom(13, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639332 recvfrom(18,  <unfinished ...>
+639330 recvfrom(13,  <unfinished ...>
+639332 <... recvfrom resumed>"\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639330 <... recvfrom resumed>0x7dd9a4011792, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 recvfrom(18,  <unfinished ...>
+639330 sendto(13, "\3", 1, 0, NULL, 0 <unfinished ...>
+639332 <... recvfrom resumed>0x736f2802a292, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 <... sendto resumed>)            = 1
+639332 sendto(18, "\3", 1, 0, NULL, 0)  = 1
+639330 recvfrom(13, "\3", 2, 0, NULL, NULL) = 1
+639332 recvfrom(18, "\3", 2, 0, NULL, NULL) = 1
+639330 recvfrom(13, 0x7dd9a4011793, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 recvfrom(18, 0x736f2802a293, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 sendto(13, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0 <unfinished ...>
+639332 sendto(18, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0 <unfinished ...>
+639330 <... sendto resumed>)            = 53
+639332 <... sendto resumed>)            = 53
+639330 recvfrom(13,  <unfinished ...>
+639332 recvfrom(18,  <unfinished ...>
+639330 <... recvfrom resumed>"\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639332 <... recvfrom resumed>"\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639330 recvfrom(13,  <unfinished ...>
+639332 recvfrom(18,  <unfinished ...>
+639330 <... recvfrom resumed>0x7dd9a400b568, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 <... recvfrom resumed>0x736f28015568, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 sendto(13, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 43, 0, NULL, 0) = 43
+639332 sendto(18, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 43, 0, NULL, 0) = 43
+639332 recvfrom(18,  <unfinished ...>
+639330 recvfrom(13,  <unfinished ...>
+639332 <... recvfrom resumed>"\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 8192, 0, NULL, NULL) = 43
+639330 <... recvfrom resumed>"\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 8192, 0, NULL, NULL) = 43
+639330 sendto(13, "\0\t15 - ping", 11, 0, NULL, 0) = 11
+639332 recvfrom(18, "\0\t15 - ping", 8192, 0, NULL, NULL) = 11
+639332 sendto(18, "\0\00515 OK", 7, 0, NULL, 0) = 7
+639330 recvfrom(13, "\0\00515 OK", 8192, 0, NULL, NULL) = 7
+639330 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 11
+639330 connect(11, {sa_family=AF_UNIX, sun_path="/tmp/worker_10.ipc"}, 20) = 0
+639332 accept4(9, NULL, NULL, SOCK_CLOEXEC) = 17
+639332 recvfrom(17, 0x736f2801e7b8, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 recvfrom(18, "", 8192, 0, NULL, NULL) = 0
+639330 recvfrom(11, 0x7dd9a4010fc8, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 sendto(17, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+639330 sendto(11, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+639330 recvfrom(11, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+639330 recvfrom(11, 0x7dd9a4010fd2, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 sendto(11, "\3", 1, 0, NULL, 0)  = 1
+639332 recvfrom(17, "\377\0\0\0\0\0\0\0\1\177\3", 12, 0, NULL, NULL) = 11
+639332 recvfrom(17, 0x736f2801e7c3, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639332 sendto(17, "\3\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 54, 0, NULL, 0) = 54
+639330 recvfrom(11, "\3\1", 2, 0, NULL, NULL) = 2
+639330 recvfrom(11, "NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 52, 0, NULL, NULL) = 52
+639330 recvfrom(11, 0x7dd9a400b568, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+639330 sendto(11, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, 0) = 53
+639330 sendto(11, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 43, 0, NULL, 0) = 43
+639332 recvfrom(17, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., 53, 0, NULL, NULL) = 53
+639332 recvfrom(17, "\4)\5READY\vSocket-Type\0\0\0\6DEALER\10I"..., 8192, 0, NULL, NULL) = 43
+639332 sendto(17, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 43, 0, NULL, 0) = 43
+639330 recvfrom(11, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10I"..., 8192, 0, NULL, NULL) = 43
+639330 sendto(11, "\0\01616 - unlink 20", 16, 0, NULL, 0) = 16
+639332 recvfrom(17, "\0\01616 - unlink 20", 8192, 0, NULL, NULL) = 16
+639332 sendto(17, "\0\00516 OK", 7, 0, NULL, 0) = 7
+639330 recvfrom(11, "\0\00516 OK", 8192, 0, NULL, NULL) = 7
+639278 kill(639377, SIGTERM)            = 0
+639278 wait4(639377,  <unfinished ...>
+639377 --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=639278, si_uid=1000} ---
+639378 +++ killed by SIGTERM +++
+639379 +++ killed by SIGTERM +++
+639377 +++ killed by SIGTERM +++
+639278 <... wait4 resumed>[{WIFSIGNALED(s) && WTERMSIG(s) == SIGTERM}], 0, NULL) = 639377
+639278 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=639377, si_uid=1000, si_status=SIGTERM, si_utime=12 /* 0.12 s */, si_stime=103 /* 1.03 s */} ---
+639332 recvfrom(17, "", 8192, 0, NULL, NULL) = 0
+639278 kill(639328, SIGTERM)            = 0
+639278 kill(639446, SIGTERM <unfinished ...>
+639328 --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=639278, si_uid=1000} ---
+639278 <... kill resumed>)              = 0
+639278 kill(639487, SIGTERM)            = 0
+639446 --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=639278, si_uid=1000} ---
+639332 +++ killed by SIGTERM +++
+639331 +++ killed by SIGTERM +++
+639278 wait4(639328,  <unfinished ...>
+639487 --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=639278, si_uid=1000} ---
+639448 +++ killed by SIGTERM +++
+639489 +++ killed by SIGTERM +++
+639328 +++ killed by SIGTERM +++
+639330 recvfrom(9,  <unfinished ...>
+639278 <... wait4 resumed>[{WIFSIGNALED(s) && WTERMSIG(s) == SIGTERM}], 0, NULL) = 639328
+639488 +++ killed by SIGTERM +++
+639487 +++ killed by SIGTERM +++
+639447 +++ killed by SIGTERM +++
+639446 +++ killed by SIGTERM +++
+639330 <... recvfrom resumed>"", 8192, 0, NULL, NULL) = 0
+639278 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=639328, si_uid=1000, si_status=SIGTERM, si_utime=24 /* 0.24 s */, si_stime=303 /* 3.03 s */} ---
+639278 wait4(639446, [{WIFSIGNALED(s) && WTERMSIG(s) == SIGTERM}], 0, NULL) = 639446
+639278 wait4(639487, [{WIFSIGNALED(s) && WTERMSIG(s) == SIGTERM}], 0, NULL) = 639487
+639329 +++ exited with 0 +++
+639330 +++ exited with 0 +++
+639278 exit_group(0)                    = ?
+639278 +++ exited with 0 +++
